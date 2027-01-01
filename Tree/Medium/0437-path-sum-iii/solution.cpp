@@ -14,19 +14,20 @@
  */
 class Solution {
 public:
-    int getCount(TreeNode* root, unordered_map<long long, int>& mp, long long sum, int target){
-        if(!root) return 0;
+    int count=0;
+    void getCount(TreeNode* root, unordered_map<long long, int>& mp, long long sum, int target){
+        if(!root) return;
         sum += root->val;
-        int count = mp[sum - target];
+        count += mp[sum - target];
         mp[sum]++;
-        count += getCount(root->left, mp, sum, target);
-        count += getCount(root->right, mp, sum, target);
+        getCount(root->left, mp, sum, target);
+        getCount(root->right, mp, sum, target);
         mp[sum]--;
-        return count;
     }
     int pathSum(TreeNode* root, int targetSum) {
         unordered_map<long long, int> mp;
         mp[0] = 1;
-        return getCount(root, mp, 0, targetSum);
+        getCount(root, mp, 0, targetSum);
+        return count;
     }
 };
