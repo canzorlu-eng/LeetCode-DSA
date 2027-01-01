@@ -3,33 +3,17 @@
 
 class Solution {
 public:
-    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        vector<TreeNode*> v1, v2;
+    TreeNode* lowestCommonAncestor(TreeNode* root,
+                               TreeNode* p,
+                               TreeNode* q) {
+    if (!root || root == p || root == q)
+        return root;
 
-        findp(root, p, v1);
-        findp(root, q, v2);
+    TreeNode* left = lowestCommonAncestor(root->left, p, q);
+    TreeNode* right = lowestCommonAncestor(root->right, p, q);
 
-        TreeNode* ans = nullptr;
+    if (left && right) return root;
 
-        for (int i = 0; i < min(v1.size(), v2.size()); i++) {
-            if (v1[i] != v2[i]) break;
-            ans = v1[i];
-        }
-
-        return ans;
-    }
-
-    bool findp(TreeNode* node, TreeNode* tar, vector<TreeNode*>& v) {
-        if (!node) return false;
-
-        v.push_back(node);
-
-        if (node == tar) return true;
-
-        if (findp(node->left, tar, v)) return true;
-        if (findp(node->right, tar, v)) return true;
-
-        v.pop_back();
-        return false;
-    }
+    return left ? left : right;
+}
 };
